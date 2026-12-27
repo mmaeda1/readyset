@@ -38,7 +38,7 @@ async function generate(env,input) {
           {role:'system',content:prompt(input.minutes)},
           {role:'user',content:JSON.stringify(input)}
         ],
-        response_format:{type:'json_schema',json_schema:schema},
+        response_format:{type:'json_schema',json_schema:JSON.parse(JSON.stringify(schema,(k,v)=>['pattern','minLength','maxLength','minItems','maxItems'].includes(k)?undefined:v))},
         max_tokens:1600, temperature:0.2
       }),
       new Promise((_,reject)=>{
