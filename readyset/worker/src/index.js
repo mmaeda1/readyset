@@ -33,7 +33,7 @@ async function generate(env,input) {
   let timer
   try {
     const result = await Promise.race([
-      env.AI.run('@cf/meta/llama-3.1-8b-instruct',{
+      env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{
         messages:[
           {role:'system',content:prompt(input.minutes)},
           {role:'user',content:JSON.stringify(input)}
