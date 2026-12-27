@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101111">
+<title>ReadySet — Athletic warm-up planner</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#c1fa51;--dim:#afb3af;--edge:#393b3a}
+body{margin:0;background:#101111;color:#f7f8f5;font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+.wrap{width:min(1100px,91%);margin:auto}
+header,footer,.row,.demo,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:84px;border-bottom:1px solid #303232}
+.logo{display:flex;align-items:center;font-size:26px;font-weight:850;font-style:italic;letter-spacing:-1.5px}
+.logo svg{width:38px;color:var(--lime);margin-right:8px}
+small,footer,.muted,p{color:var(--dim)}
+.mono,time{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px}
+.mono{color:var(--lime)}
+header .mono{color:#cbceca;display:flex;align-items:center;gap:9px}
+main{display:grid;grid-template-columns: .86fr 1.14fr;gap:7%;align-items:center;padding:52px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(58px,6.2vw,84px);line-height:.96;letter-spacing:-.067em;font-weight:800;margin-bottom:16px}
+em{color:var(--lime);font-style:normal}
+.intro p{max-width:370px;font-size:16px}
+.art{display:block;width:100%;height:228px;margin:4px 0 14px;overflow:visible}
+.card{background:#1b1d1c;padding:clamp(22px,3vw,36px);border:1px solid #343735;border-radius:24px;min-width:0;box-shadow:0 20px 50px #0002}
+fieldset{padding:0;margin:0 0 24px;min-width:0;border:0}
+legend,.label{padding:0;font-weight:650;font-size:16px;margin-bottom:11px;display:block}
+small{font-size:12px;font-weight:400;margin-left:5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times{grid-template-columns:repeat(3,1fr)}
+button,textarea,.choice{font:inherit;border:1px solid var(--edge);background:#242625;color:inherit;border-radius:11px}
+button,.choice{cursor:pointer;transition:background .16s,border-color .16s}
+button{padding:11px 15px;font-size:14px;font-weight:600}
+button:disabled{cursor:wait;opacity:.76}
+label{position:relative}
+input{position:absolute;opacity:0;width:1px;height:1px}
+.choice{display:flex;justify-content:center;align-items:center;text-align:center;font-size:14px;min-height:46px;font-weight:500}
+.sports .choice{height:94px;flex-direction:column;font-size:13px;gap:9px;line-height:1.15}
+svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sports svg{width:32px;height:32px}
+input:checked+.choice{color:var(--lime);border-color:var(--lime);background:#313927}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .choice{min-height:38px;padding:6px 13px;border-radius:30px;font-size:13px}
+.tags input:checked+.choice:before{content:'✓';margin-right:5px}
+@media(hover:hover){button:hover,.choice:hover{border-color:#90968e}.primary:hover{background:#d3ff81}}
+:focus-visible,input:focus-visible+.choice{outline:3px solid #fff;outline-offset:3px}
+h2:focus{outline:none}
+textarea{resize:vertical;width:100%;padding:12px 15px;display:block;font-size:16px;min-height:76px;background:#141615}
+textarea::placeholder{color:#929892;font-size:14px}
+.primary{background:var(--lime);color:#12160d;width:100%;border:0;padding:16px;font-size:16px;font-weight:700;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px}
+.demo{width:100%;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;padding:14px 0;text-align:left;line-height:1.4}
+.demo:hover,.demo svg,time{color:var(--lime)}
+.demo span{flex:1}
+.demo small{display:block;margin:3px 0 0;font-size:13px}
+.demos .row{margin-bottom:12px}
+footer{border-top:1px solid #303232;padding:22px 0;font-size:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+#notice{color:#ffce9b;margin-top:12px}
+#notice a{color:inherit}
+#result h2{font-size:34px;letter-spacing:-1.4px;line-height:1.08;margin:13px 0}
+#list{margin:22px 0}
+details{border-top:1px solid var(--edge)}
+summary{list-style:none;cursor:pointer;padding:15px 0}
+summary::-webkit-details-marker{display:none}
+summary b{flex:1}
+summary small{display:block;margin:2px 0 0}
+summary:after{content:'+';font-size:19px;color:var(--dim)}
+details[open] summary:after{content:'−'}
+details p{padding:0 0 16px}
+time{letter-spacing:0;font-size:13px}
+.tip{padding:15px;background:#282f21;border-radius:10px;margin:10px 0}
+.tip:last-of-type{background:#302922}
+.tip p{color:#eceeea;margin-top:5px}
+.tip:last-of-type .mono{color:#ffc78d}
+#actions{margin-top:20px;justify-content:start;flex-wrap:wrap}
+#manual{margin-top:15px;height:180px}
+.busy:before{content:'';width:15px;height:15px;border:2px solid #10111155;border-top-color:#101111;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:880px){
+main{display:flex;flex-direction:column;align-items:stretch;padding:28px 0;gap:24px}
+.wrap{max-width:580px}
+header{height:66px}
+.intro{position:relative}
+h1{font-size:clamp(40px,9vw,56px);margin:0 0 12px}
+.intro p{font-size:14px;max-width:none}
+.art{width:38%;height:auto;position:absolute;top:0;right:0}
+.card{order:1}.demos{order:2}
+aside{display:contents}
+}
+@media(max-width:520px){
+.card{padding:19px 14px;border-radius:17px}
+.grid,.tags{gap:6px}
+.sports .choice{font-size:11px;height:84px;gap:6px}
+.sports svg{width:27px;height:27px}
+.tags .choice{padding:7px 10px;font-size:12px;min-height:40px}
+fieldset{margin-bottom:20px}
+header .mono{font-size:9px;letter-spacing:.7px}
+.logo{font-size:22px}
+#result h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><svg viewBox="0 0 42 24" style="height:26px" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 23 12 1h7L7 23zm11 0L23 1h7L18 23zm11 0L34 1h8L30 23z"/></svg>ReadySet</div>
+<span class="mono"><svg viewBox="0 0 24 24" style="color:var(--lime)"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg> AI warm-up planner</span></header>
+<main>
+<aside>
+<div class="intro">
+<h1>Build your<br><em>warm-up.</em></h1>
+<p>Choose your sport, time and how you feel for a plan that fits today’s session.</p>
+<svg class="art" viewBox="0 0 440 230" aria-hidden="true">
+<defs>
+<radialGradient id="ball" cx=".68" cy=".23" r=".8"><stop stop-color="#edffa6"/><stop offset=".48" stop-color="#bdf942"/><stop offset=".8" stop-color="#719f1c"/><stop offset="1" stop-color="#1f2e0c"/></radialGradient>
+<linearGradient id="trail"><stop stop-color="#101111"/><stop offset="1" stop-color="#acde44"/></linearGradient>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".83" fill="#13190c"/></pattern>
+<clipPath id="round"><circle r="92"/></clipPath>
+</defs>
+<g transform="translate(263 114) rotate(-16)">
+<path stroke="url(#trail)" stroke-width="1" d="M-244-70H0M-197-64H0M-250-32H0M-276-17H0M-243 0H0M-272 9H0M-236 14H0M-266 39H0M-214 54H0M-212 74H0"/>
+<path fill="url(#trail)" stroke="none" d="M-260-46 0-55v12zm-40 75L0 16v14zm93 35L0 57v8z"/>
+<ellipse rx="166" ry="44" stroke="#829358" stroke-width="1"/>
+<circle r="92" fill="url(#ball)" stroke="#ceff69" stroke-width=".8"/>
+<g clip-path="url(#round)" stroke="#19200f" stroke-width="3.6">
+<g id="seam"><path d="M0 0Q-24-52 34-94M-21 20Q-62-25-9-102M-36 44Q-93 10-50-91"/></g>
+<use href="#seam" transform="rotate(120)"/><use href="#seam" transform="rotate(240)"/>
+<circle r="92" fill="url(#dots)" opacity=".4" stroke="none"/>
+</g>
+<path d="M-166 0A166 44 0 0 0 166 0" stroke="#e1ff97" stroke-width="1.3"/>
+<circle cx="133" cy="26" r="4" fill="#d9ff87" stroke="none"/>
+</g></svg>
+</div>
+<section class="demos" id="demos">
+<div class="row"><span class="mono">Instant demos</span><small>No AI request needed</small></div>
+<button class="demo" data-demo="0"><span>Volleyball<small>10 min · Heavy legs</small></span>↗</button>
+<button class="demo" data-demo="1"><span>Ultimate Frisbee<small>5 min · High energy</small></span>↗</button>
+</section>
+</aside>
+<section class="card">
+<form id="setup">
+<fieldset><legend>Sport</legend><div class="sports grid" id="sports"></div></fieldset>
+<fieldset><legend>Time available</legend><div class="times grid" id="times"></div></fieldset>
+<fieldset><legend>How do you feel? <small>Select all that apply</small></legend><div class="tags" id="tags"></div></fieldset>
+<div class="row"><label for="notes" class="label">Session notes <small>Optional</small></label><small id="count">0 / 250</small></div>
+<textarea id="notes" maxlength="250" rows="2" placeholder="E.g. Playing on a hard indoor court"></textarea>
+<button class="primary" id="generate">Generate warm-up <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<div role="status" id="notice"></div>
+</form>
+<section id="result" hidden>
+<div class="mono" id="meta"></div>
+<h2 tabindex="-1" id="title"></h2><p id="summary"></p>
+<div id="list"></div>
+<section class="tip"><b class="mono">Coaching cue</b><p id="cue"></p></section>
+<section class="tip"><b class="mono">Skip today</b><p id="skip"></p></section>
+<div class="row" id="actions"><button id="copy">Copy plan</button><button id="reset">↺ New session</button></div>
+<div role="status" id="feedback"></div>
+<textarea readonly hidden id="manual" aria-label="Select and copy your plan"></textarea>
+</section>
+</section>
+</main>
+<footer><span>ReadySet · Vanilla JS + Cloudflare Workers AI · Schema-validated plans</span><span>Stop if you feel pain. This tool cannot assess injuries.</span></footer>
+</div>
+<script>
+'use strict'
+// Set this to the deployed Worker URL in Phase 4.
+const API = 'http://localhost:8787/api/generate'
+const $ = id => document.getElementById(id)
+const icons = {
+  Volleyball:'<circle cx="16" cy="16" r="13"/><path d="M16 16Q13 8 20 4M11 20Q6 11 13 4M16 16Q23 16 28 22M15 10Q24 9 29 16M16 16Q12 23 5 23M21 17Q18 25 11 28"/>',
+  'Ultimate Frisbee':'<g transform="rotate(-20 16 16)"><ellipse cx="16" cy="14" rx="14" ry="5"/><path d="M2 14v3a14 5 0 0 0 28 0v-3M9 14q7-3 14 0"/></g><path d="m4 28 10-3m4 1 6-2"/>',
+  Lacrosse:'<path d="M4 29 17 14M17 14Q12 6 20 3Q26 1 29 8Q30 15 17 14ZM18 5l7 8m-3-10 6 7m-12 0 8-6m-5 10 9-7"/><circle cx="24" cy="24" r="4"/>',
+  Hiking:'<path d="M2 26 13 6l11 20H2Zm16-11 5-7 8 18h-7M8 15l4 2 3-4 3 2"/><circle cx="6" cy="6" r="2.5"/>'
+}
+function options(container,name,values,selected){
+  for(const value of values){
+    const label=document.createElement('label')
+    const input=document.createElement('input')
+    input.type=name==='readiness'?'checkbox':'radio'
+    input.name=name
+    input.value=value
+    input.defaultChecked=value===selected
+    const span=document.createElement('span')
+    span.className='choice'
+    // Only static icon markup is inserted. All plan content uses textContent.
+    if(icons[value]) span.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32">'+icons[value]+'</svg>'
+    span.append(value+(name==='minutes'?' min':''))
+    label.append(input,span)
+    $(container).append(label)
+  }
+}
+options('sports','sport',Object.keys(icons),'Volleyball')
+options('times','minutes',[5,10,15],10)
+options('tags','readiness',['Heavy legs','Tight shoulders','Low sleep','High energy','Sore knees','Sore ankles','Tight hips','Feeling good'])
+$('notes').oninput=()=>$('count').textContent=$('notes').value.length+' / 250'
+const drill=(name,seconds,focus,instructions)=>({name,duration_or_reps:seconds+' sec',focus,instructions})
+const demos=[
+  {sport:'Volleyball',minutes:10,tag:'Heavy legs',plan:{
+    warmup_name:'Light feet on court',
+    summary:'Ease into defensive shuffles and approach steps while keeping both feet close to the floor.',
+    drills:[
+      drill('Easy march',90,'Raise temperature','Start at a walking pace and swing your arms naturally. Gradually quicken your steps without bouncing.'),
+      drill('Ankle rocks',90,'Ankle mobility','Step one foot forward and gently guide that knee over your toes, keeping your heel down. Switch halfway.'),
+      drill('Hip openers',90,'Hip mobility','Lift one knee to a comfortable height and turn it out gently. Step down and alternate sides.'),
+      drill('Reach and circle',90,'Shoulder control','Reach both arms forward, then draw your elbows back. Alternate with small, comfortable arm circles.'),
+      drill('Defensive shuffles',120,'Lateral control','Take two short steps sideways in a relaxed ready stance, then return. Walk between passes as needed.'),
+      drill('Walk-through approaches',120,'Approach rhythm','Walk your usual approach pattern and finish balanced without jumping. Reset at an easy pace.')
+    ],coaching_cue:'Keep each footfall quiet enough to hear your teammates.',skip_today:'Skip repeated max-height jumps while your legs feel heavy.'
+  }},
+  {sport:'Ultimate Frisbee',minutes:5,tag:'High energy',plan:{
+    warmup_name:'First cut, under control',
+    summary:'Build from easy movement to smooth pivots and controlled changes of pace before the first pull.',
+    drills:[
+      drill('Jog and reach',60,'Raise temperature','Jog easily in place. Alternate gentle cross-body reaches with relaxed arm swings.'),
+      drill('Step-back rotations',90,'Hip and trunk mobility','Step back into a shallow split stance and turn your chest toward the front leg. Return to standing and alternate sides.'),
+      drill('Shadow throws',90,'Pivot mechanics','Plant a pivot foot and step out into a short forehand, then backhand motion. Switch pivot feet halfway through.'),
+      drill('Short build-ups',60,'Acceleration and braking','On clear ground, build to a moderate run for three strides and slow over several short steps. Walk back between efforts.')
+    ],coaching_cue:'Shorten your steps before you change direction.',skip_today:'Save all-out cuts for after the warm-up.'
+  }}
+]
+let controller,copyText,revision=0
+const initial=$('generate').innerHTML
+function busy(active){
+  const button=$('generate')
+  button.disabled=active
+  button.classList.toggle('busy',active)
+  button.innerHTML=active?'Building your plan…':initial
+  $('setup').setAttribute('aria-busy',String(active))
+}
+function cancel(){
+  controller?.abort()
+  controller=null
+  busy(false)
+  $('notice').replaceChildren()
+}
+function valid(plan,minutes){
+  const strings=(obj,keys)=>keys.every(k=>typeof obj?.[k]==='string' && obj[k].trim())
+  if(!strings(plan,['warmup_name','summary','coaching_cue','skip_today'])||!Array.isArray(plan.drills)) return false
+  if(plan.warmup_name==='Pause Your Session') return plan.drills.length===0
+  return plan.drills.length===({5:4,10:6,15:8})[minutes] &&
+    plan.drills.every(d=>strings(d,['name','focus','instructions','duration_or_reps'])&&/^[1-9]\d{0,2} sec$/.test(d.duration_or_reps)) &&
+    plan.drills.reduce((sum,d)=>sum+parseInt(d.duration_or_reps,10),0)===minutes*60
+}
+function element(tag,text){
+  const el=document.createElement(tag)
+  el.textContent=text
+  return el
+}
+function render(plan,sport,minutes,tag){
+  cancel()
+  revision++
+  $('setup').hidden=true
+  $('result').hidden=false
+  $('manual').hidden=true
+  $('feedback').textContent=''
+  $('meta').textContent=plan.drills.length ? [tag?'Demo':'AI plan',sport,minutes+' min',tag].filter(Boolean).join(' · ') : 'Session paused'
+  $('title').textContent=plan.warmup_name
+  $('summary').textContent=plan.summary
+  $('cue').textContent=plan.coaching_cue
+  $('skip').textContent=plan.skip_today
+  $('list').replaceChildren()
+  const lines=[plan.warmup_name,$('meta').textContent,plan.summary]
+  plan.drills.forEach((d,i)=>{
+    const item=document.createElement('details')
+    item.open=i===0
+    const row=document.createElement('summary')
+    const name=element('b',d.name)
+    name.append(element('small',d.focus))
+    row.append(element('small',String(i+1).padStart(2,'0')),name,element('time',d.duration_or_reps))
+    item.append(row,element('p',d.instructions))
+    $('list').append(item)
+    lines.push((i+1)+'. '+d.name+' · '+d.duration_or_reps+' · '+d.focus+'\n'+d.instructions)
+  })
+  copyText=[...lines,'Coaching cue — '+plan.coaching_cue,'Skip today — '+plan.skip_today].join('\n\n')
+  $('title').focus({preventScroll:true})
+  $('result').scrollIntoView({block:'start'})
+}
+document.querySelectorAll('.demo').forEach(btn=>btn.onclick=()=>{
+  const {plan,sport,minutes,tag}=demos[btn.dataset.demo]
+  render(plan,sport,minutes,tag)
+})
+$('setup').onsubmit=async event=>{
+  event.preventDefault()
+  cancel()
+  const form=new FormData(event.currentTarget)
+  const input={sport:form.get('sport'),minutes:Number(form.get('minutes')),readiness:form.getAll('readiness'),notes:form.get('notes').trim()}
+  const request=controller=new AbortController()
+  const timeout=setTimeout(()=>request.abort(),30000)
+  busy(true)
+  let message='Couldn’t generate a plan. Try again or '
+  try{
+    const url=new URL(API)
+    if(url.hostname==='localhost' && location.origin!=='http://localhost:8080'){
+      message='Live plans need the local or deployed Worker. '
+      throw Error()
+    }
+    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal:request.signal})
+    if(response.status===429) message='Request limit reached. Wait one minute or '
+    if(!response.ok) throw Error()
+    const plan=await response.json()
+    if(!valid(plan,input.minutes)) throw Error()
+    if(controller===request) render(plan,input.sport,input.minutes)
+  }catch{
+    if(controller!==request) return
+    if(request.signal.aborted) message='This took too long. Retry or '
+    const link=element('a','Try an instant demo')
+    link.href='#demos'
+    $('notice').replaceChildren(message,link,'.')
+  }finally{
+    clearTimeout(timeout)
+    if(controller===request){controller=null;busy(false)}
+  }
+}
+$('setup').oninput=()=>{if(controller) cancel(); $('notice').replaceChildren()}
+$('copy').onclick=async()=>{
+  const current=revision
+  try{
+    await navigator.clipboard.writeText(copyText)
+    if(current===revision) $('feedback').textContent='Plan copied.'
+  }catch{
+    if(current!==revision)return
+    $('feedback').textContent='Copy the selected plan below.'
+    $('manual').hidden=false
+    $('manual').value=copyText
+    $('manual').select()
+  }
+}
+$('reset').onclick=()=>{
+  revision++
+  cancel()
+  $('setup').reset()
+  $('notes').oninput()
+  $('result').hidden=true
+  $('setup').hidden=false
+  $('sports').querySelector(':checked').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+</script>
+</body>
+</html>
