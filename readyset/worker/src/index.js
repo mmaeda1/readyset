@@ -82,7 +82,7 @@ export default {
       const {success} = await env.LIMITER.limit({key})
       if (!success) return fail(429,'Try again in one minute or use Demo Mode.',{'Retry-After':'60'})
       return Response.json(await generate(env,input),{headers})
-    } catch {
+    } catch (error) { console.error('Generation failed', error.name, error.message.match(/^[0-9]{3,5}|Invalid schedule|Invalid plan|Timeout|binding|rate limit|schema|quota|capacity|permission|model|agreement|pattern|unsupported|terms|authorized|limit is not a function/gi)?.slice(0,8) || 'unknown')
       return fail(503,'A verified plan is unavailable. Try Demo Mode or retry later.')
     }
   }
