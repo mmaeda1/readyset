@@ -33,7 +33,7 @@ diagnose, prescribe rehab or promise medical clearance or injury prevention.
 
 Use exactly ${slots[minutes].length} drills. Set duration_or_reps in order to
 ${slots[minutes].map(n=>n+' sec').join(', ')}.
-Include transitions and both sides within each interval. Put reps in instructions.
+Include transitions and both sides within each interval. Keep each drill instruction under 18 words. Describe only the movement. Never put numbers, times, rest periods or rep counts in instructions. Say switch halfway or alternate sides. Use only flat ground. Keep focus under five words. Stop after the required drills.
 Use a short warmup_name, a personalized one-sentence summary, and for each
 drill a familiar name, short focus and one or two actionable instruction sentences.
 Give one memorable coaching_cue and one specific movement or intensity to
