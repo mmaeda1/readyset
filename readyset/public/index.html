@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101111">
+<meta name="theme-color" content="#fff3df">
 <title>ReadySet — Athletic warm-up planner</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--lime:#c1fa51;--dim:#afb3af;--edge:#393b3a}
-body{margin:0;background:#101111;color:#f7f8f5;font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light;--accent:#a83214;--dim:#745451;--edge:#ddcaba}
+body{margin:0;background:#fff3df;color:#431c22;font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
 .wrap{width:min(1100px,91%);margin:auto}
 header,footer,.row,.demo,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{height:84px;border-bottom:1px solid #303232}
+header{height:84px;border-bottom:1px solid #ddcaba}
 .logo{display:flex;align-items:center;font-size:26px;font-weight:850;font-style:italic;letter-spacing:-1.5px}
-.logo svg{width:38px;color:var(--lime);margin-right:8px}
+.logo svg{width:38px;color:var(--accent);margin-right:8px}
 small,footer,.muted,p{color:var(--dim)}
 .mono,time{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px}
-.mono{color:var(--lime)}
-header .mono{color:#cbceca;display:flex;align-items:center;gap:9px}
+.mono{color:var(--accent)}
+header .mono{color:#431c22;display:flex;align-items:center;gap:9px}
 main{display:grid;grid-template-columns: .86fr 1.14fr;gap:7%;align-items:center;padding:52px 0}
 h1,h2,p{margin:0}
 h1{font-size:clamp(58px,6.2vw,84px);line-height:.96;letter-spacing:-.067em;font-weight:800;margin-bottom:16px}
-em{color:var(--lime);font-style:normal}
+em{color:var(--accent);font:italic bold .98em Georgia,serif}
 .intro p{max-width:370px;font-size:16px}
-.art{display:block;width:100%;height:228px;margin:4px 0 14px;overflow:visible}
-.card{background:#1b1d1c;padding:clamp(22px,3vw,36px);border:1px solid #343735;border-radius:24px;min-width:0;box-shadow:0 20px 50px #0002}
+.art{stroke:none;display:block;width:100%;height:228px;margin:4px 0 14px;overflow:visible}
+.card{background:#fffbf3;padding:clamp(22px,3vw,36px);border:1px solid #ddcaba;border-radius:24px;min-width:0;box-shadow:0 20px 50px #1706250c}
 fieldset{padding:0;margin:0 0 24px;min-width:0;border:0}
 legend,.label{padding:0;font-weight:650;font-size:16px;margin-bottom:11px;display:block}
 small{font-size:12px;font-weight:400;margin-left:5px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .times{grid-template-columns:repeat(3,1fr)}
-button,textarea,.choice{font:inherit;border:1px solid var(--edge);background:#242625;color:inherit;border-radius:11px}
+button,textarea,.choice{font:inherit;border:1px solid var(--edge);background:#fff6e9;color:inherit;border-radius:11px}
 button,.choice{cursor:pointer;transition:background .16s,border-color .16s}
 button{padding:11px 15px;font-size:14px;font-weight:600}
 button:disabled{cursor:wait;opacity:.76}
@@ -40,24 +40,24 @@ input{position:absolute;opacity:0;width:1px;height:1px}
 .sports .choice{height:94px;flex-direction:column;font-size:13px;gap:9px;line-height:1.15}
 svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sports svg{width:32px;height:32px}
-input:checked+.choice{color:var(--lime);border-color:var(--lime);background:#313927}
+input:checked+.choice{color:var(--accent);border-color:var(--accent);background:#ffdfbe;box-shadow:inset 0 0 0 1px var(--accent)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tags .choice{min-height:38px;padding:6px 13px;border-radius:30px;font-size:13px}
 .tags input:checked+.choice:before{content:'✓';margin-right:5px}
-@media(hover:hover){button:hover,.choice:hover{border-color:#90968e}.primary:hover{background:#d3ff81}}
-:focus-visible,input:focus-visible+.choice{outline:3px solid #fff;outline-offset:3px}
+@media(hover:hover){button:hover,.choice:hover{border-color:#a83214}.primary:hover{background:#a32e0e}}
+:focus-visible,input:focus-visible+.choice{outline:3px solid #431c22;outline-offset:3px}
 h2:focus{outline:none}
-textarea{resize:vertical;width:100%;padding:12px 15px;display:block;font-size:16px;min-height:76px;background:#141615}
-textarea::placeholder{color:#929892;font-size:14px}
-.primary{background:var(--lime);color:#12160d;width:100%;border:0;padding:16px;font-size:16px;font-weight:700;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px}
+textarea{resize:vertical;width:100%;padding:12px 15px;display:block;font-size:16px;min-height:76px;background:#fff6e9}
+textarea::placeholder{color:#745451;font-size:14px}
+.primary{background:#b93513;color:white;border-radius:32px;width:100%;border:0;padding:16px;font-size:16px;font-weight:700;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px}
 .demo{width:100%;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;padding:14px 0;text-align:left;line-height:1.4}
-.demo:hover,.demo svg,time{color:var(--lime)}
+.demo:hover,.demo svg,time{color:var(--accent)}
 .demo span{flex:1}
 .demo small{display:block;margin:3px 0 0;font-size:13px}
 .demos .row{margin-bottom:12px}
-footer{border-top:1px solid #303232;padding:22px 0;font-size:12px;flex-wrap:wrap}
+footer{border-top:1px solid #ddcaba;padding:22px 0;font-size:12px;flex-wrap:wrap}
 [hidden]{display:none!important}
-#notice{color:#ffce9b;margin-top:12px}
+#notice{color:#431c22;margin-top:12px}
 #notice a{color:inherit}
 #result h2{font-size:34px;letter-spacing:-1.4px;line-height:1.08;margin:13px 0}
 #list{margin:22px 0}
@@ -70,22 +70,22 @@ summary:after{content:'+';font-size:19px;color:var(--dim)}
 details[open] summary:after{content:'−'}
 details p{padding:0 0 16px}
 time{letter-spacing:0;font-size:13px}
-.tip{padding:15px;background:#282f21;border-radius:10px;margin:10px 0}
-.tip:last-of-type{background:#302922}
-.tip p{color:#eceeea;margin-top:5px}
-.tip:last-of-type .mono{color:#ffc78d}
+.tip{padding:15px;background:#ffdfbe;border-radius:10px;margin:10px 0}
+.tip:last-of-type{background:#fff6e9}
+.tip p{color:#431c22;margin-top:5px}
+.tip:last-of-type .mono{color:#431c22}
 #actions{margin-top:20px;justify-content:start;flex-wrap:wrap}
 #manual{margin-top:15px;height:180px}
-.busy:before{content:'';width:15px;height:15px;border:2px solid #10111155;border-top-color:#101111;border-radius:50%;animation:spin .8s linear infinite}
+.busy:before{content:'';width:15px;height:15px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:880px){
 main{display:flex;flex-direction:column;align-items:stretch;padding:28px 0;gap:24px}
 .wrap{max-width:580px}
 header{height:66px}
 .intro{position:relative}
-h1{font-size:clamp(40px,9vw,56px);margin:0 0 12px}
+h1{font-size:clamp(30px,9.6vw,54px);margin:0 0 12px}
 .intro p{font-size:14px;max-width:none}
-.art{width:38%;height:auto;position:absolute;top:0;right:0}
+.art{width:37%;height:auto;position:absolute;top:0;right:0}
 .card{order:1}.demos{order:2}
 aside{display:contents}
 }
@@ -106,32 +106,19 @@ header .mono{font-size:9px;letter-spacing:.7px}
 <body>
 <div class="wrap">
 <header><div class="logo"><svg viewBox="0 0 42 24" style="height:26px" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 23 12 1h7L7 23zm11 0L23 1h7L18 23zm11 0L34 1h8L30 23z"/></svg>ReadySet</div>
-<span class="mono"><svg viewBox="0 0 24 24" style="color:var(--lime)"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg> AI warm-up planner</span></header>
+<span class="mono"><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg> AI warm-up planner</span></header>
 <main>
 <aside>
 <div class="intro">
 <h1>Build your<br><em>warm-up.</em></h1>
 <p>Choose your sport, time and how you feel for a plan that fits today’s session.</p>
 <svg class="art" viewBox="0 0 440 230" aria-hidden="true">
-<defs>
-<radialGradient id="ball" cx=".68" cy=".23" r=".8"><stop stop-color="#edffa6"/><stop offset=".48" stop-color="#bdf942"/><stop offset=".8" stop-color="#719f1c"/><stop offset="1" stop-color="#1f2e0c"/></radialGradient>
-<linearGradient id="trail"><stop stop-color="#101111"/><stop offset="1" stop-color="#acde44"/></linearGradient>
-<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".83" fill="#13190c"/></pattern>
-<clipPath id="round"><circle r="92"/></clipPath>
-</defs>
-<g transform="translate(263 114) rotate(-16)">
-<path stroke="url(#trail)" stroke-width="1" d="M-244-70H0M-197-64H0M-250-32H0M-276-17H0M-243 0H0M-272 9H0M-236 14H0M-266 39H0M-214 54H0M-212 74H0"/>
-<path fill="url(#trail)" stroke="none" d="M-260-46 0-55v12zm-40 75L0 16v14zm93 35L0 57v8z"/>
-<ellipse rx="166" ry="44" stroke="#829358" stroke-width="1"/>
-<circle r="92" fill="url(#ball)" stroke="#ceff69" stroke-width=".8"/>
-<g clip-path="url(#round)" stroke="#19200f" stroke-width="3.6">
-<g id="seam"><path d="M0 0Q-24-52 34-94M-21 20Q-62-25-9-102M-36 44Q-93 10-50-91"/></g>
-<use href="#seam" transform="rotate(120)"/><use href="#seam" transform="rotate(240)"/>
-<circle r="92" fill="url(#dots)" opacity=".4" stroke="none"/>
-</g>
-<path d="M-166 0A166 44 0 0 0 166 0" stroke="#e1ff97" stroke-width="1.3"/>
-<circle cx="133" cy="26" r="4" fill="#d9ff87" stroke="none"/>
-</g></svg>
+<defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffbb32"/><stop offset="1" stop-color="#ff5623"/></linearGradient></defs>
+<circle cx="276" cy="102" r="91" fill="url(#dawn)"/>
+<path fill="#ffda97" d="M10 144Q89 88 190 131T416 101V160H10Z"/>
+<path fill="#ef6134" d="M10 155Q108 165 203 138T430 108L430 126Q333 119 286 156T10 191Z"/>
+<path fill="#ffb33a" d="M5 221 C177 162 40 113 435 110 C84 116 210 168 49 221Z"/><path fill="#f77728" d="M55 221 C220 162 95 113 435 110 C139 116 253 168 99 221Z"/><path fill="#e34817" d="M105 221 C263 162 150 113 435 110 C194 116 296 168 149 221Z"/><path fill="#b82913" d="M155 221 C306 162 205 113 435 110 C249 116 339 168 199 221Z"/><path fill="#651c22" d="M205 221 C349 162 260 113 435 110 C304 116 382 168 249 221Z"/>
+</svg>
 </div>
 <section class="demos" id="demos">
 <div class="row"><span class="mono">Instant demos</span><small>No AI request needed</small></div>
